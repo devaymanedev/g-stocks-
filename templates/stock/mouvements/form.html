@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block titre %}{{ titre }}{% endblock %}
+
+{% block contenu %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'liste_mouvements' %}">Mouvements</a></li>
+        <li class="breadcrumb-item active">{{ titre }}</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header"><i class="bi bi-arrow-left-right"></i> {{ titre }}</div>
+            <div class="card-body">
+
+                {% if mode == 'ajout' %}
+                <div class="alert alert-info mb-3">
+                    <i class="bi bi-info-circle"></i>
+                    <strong>Entrée</strong> = augmente le stock.
+                    <strong>Sortie</strong> = diminue le stock.
+                    <strong>Ajustement</strong> = fixe le stock à la valeur saisie.
+                </div>
+                {% endif %}
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% for champ in formulaire %}
+                    <div class="mb-3">
+                        <label for="{{ champ.id_for_label }}" class="form-label fw-semibold">{{ champ.label }}</label>
+                        {{ champ }}
+                        {% for erreur in champ.errors %}
+                            <div class="invalid-feedback d-block">{{ erreur }}</div>
+                        {% endfor %}
+                    </div>
+                    {% endfor %}
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-gs-vert">
+                            <i class="bi bi-check-lg"></i>
+                            {% if mode == 'ajout' %}Enregistrer{% else %}Mettre à jour{% endif %}
+                        </button>
+                        <a href="{% url 'liste_mouvements' %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-x"></i> Annuler
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

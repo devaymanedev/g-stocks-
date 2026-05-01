@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block titre %}Supprimer mouvement{% endblock %}
+
+{% block contenu %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <i class="bi bi-exclamation-triangle"></i> Confirmer la suppression
+            </div>
+            <div class="card-body">
+                <p>Vous allez supprimer le mouvement <strong>#{{ mouvement.pk }}</strong> :</p>
+                <ul class="list-unstyled bg-light p-3 rounded mb-3">
+                    <li><strong>Type :</strong> {{ mouvement.get_type_mouvement_display }}</li>
+                    <li><strong>Produit :</strong> {{ mouvement.produit.nom }}</li>
+                    <li><strong>Quantité :</strong> {{ mouvement.quantite }}</li>
+                    <li><strong>Date :</strong> {{ mouvement.date_mouvement|date:"d/m/Y H:i" }}</li>
+                </ul>
+                <div class="alert alert-warning">
+                    <i class="bi bi-arrow-clockwise"></i>
+                    La suppression <strong>inversera</strong> l'effet sur le stock du produit
+                    (sauf pour les ajustements).
+                </div>
+                <form method="post" class="d-flex gap-2">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash"></i> Confirmer
+                    </button>
+                    <a href="{% url 'detail_mouvement' mouvement.pk %}" class="btn btn-outline-secondary">Annuler</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

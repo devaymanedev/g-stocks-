@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block titre %}{{ titre }}{% endblock %}
+
+{% block contenu %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'liste_commandes' %}">Commandes</a></li>
+        <li class="breadcrumb-item active">{{ titre }}</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header"><i class="bi bi-cart3"></i> {{ titre }}</div>
+            <div class="card-body">
+
+                {% if est_client %}
+                <div class="alert alert-info mb-3">
+                    <i class="bi bi-info-circle"></i>
+                    Sélectionnez un produit et indiquez la quantité souhaitée.
+                    Un administrateur traitera votre commande.
+                </div>
+                {% endif %}
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% for champ in formulaire %}
+                    <div class="mb-3">
+                        <label for="{{ champ.id_for_label }}" class="form-label fw-semibold">{{ champ.label }}</label>
+                        {{ champ }}
+                        {% if champ.help_text %}<div class="form-text">{{ champ.help_text }}</div>{% endif %}
+                        {% for erreur in champ.errors %}<div class="invalid-feedback d-block">{{ erreur }}</div>{% endfor %}
+                    </div>
+                    {% endfor %}
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-gs-vert">
+                            <i class="bi bi-check-lg"></i>
+                            {% if mode == 'ajout' %}Créer la commande{% else %}Enregistrer{% endif %}
+                        </button>
+                        <a href="{% url 'liste_commandes' %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-x"></i> Annuler
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

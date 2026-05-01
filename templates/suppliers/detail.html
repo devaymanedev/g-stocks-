@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block titre %}{{ fournisseur.nom }}{% endblock %}
+
+{% block contenu %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'liste_fournisseurs' %}">Fournisseurs</a></li>
+        <li class="breadcrumb-item active">{{ fournisseur.nom }}</li>
+    </ol>
+</nav>
+
+<div class="row">
+    <div class="col-md-5">
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-building"></i> {{ fournisseur.nom }}</span>
+                <div class="d-flex gap-1">
+                    {% if user.est_admin or user.est_employe %}
+                    <a href="{% url 'modifier_fournisseur' fournisseur.pk %}" class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-pencil"></i>
+                    </a>
+                    {% endif %}
+                    {% if user.est_admin %}
+                    <a href="{% url 'supprimer_fournisseur' fournisseur.pk %}" class="btn btn-sm btn-outline-danger">
+                        <i class="bi bi-trash"></i>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-5 text-muted">Contact</dt>
+                    <dd class="col-7">{{ fournisseur.contact_nom|default:"—" }}</dd>
+
+                    <dt class="col-5 text-muted">Téléphone</dt>
+                    <dd class="col-7">{{ fournisseur.telephone }}</dd>
+
+                    <dt class="col-5 text-muted">Email</dt>
+                    <dd class="col-7"><a href="mailto:{{ fournisseur.email }}">{{ fournisseur.email }}</a></dd>
+
+                    <dt class="col-5 text-muted">Adresse</dt>
+                    <dd class="col-7">{{ fournisseur.adresse }}</dd>
+
+                    <dt class="col-5 text-muted">Délai livraison</dt>
+                    <dd class="col-7"><span class="badge bg-info text-dark">{{ fournisseur.delai_livraison }} jours</span></dd>
+
+                    <dt class="col-5 text-muted">Ajouté le</dt>
+                    <dd class="col-7 text-muted">{{ fournisseur.date_ajout|date:"d/m/Y" }}</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <div class="card mb-3">
+            <div class="card-header"><i class="bi bi-box-seam"></i> Produits fournis <span class="badge bg-secondary ms-1">{{ produits.count }}</span></div>
+            <div class="table-responsive">
+                <table class="table table-sm mb-0">
+                    <thead><tr><th>Produit</th><th>Stock</th><th>Prix</th></tr></thead>
+                    <tbody>
+                        {% for p in produits %}
+                        <tr>
+                            <td><a href="{% url 'detail_produit' p.pk %}">{{ p.nom }}</a></td>
+                            <td>{% if p.est_en_alerte %}<span class="badge bg-danger">{{ p.quantite }}</span>{% else %}<span class="badge bg-success">{{ p.quantite }}</span>{% endif %}</td>
+                            <td>{{ p.prix }} €</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="3" class="text-center text-muted py-2">Aucun produit associé.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><i class="bi bi-cart3"></i> Dernières commandes <span class="badge bg-secondary ms-1">{{ commandes.count }}</span></div>
+            <div class="table-responsive">
+                <table class="table table-sm mb-0">
+                    <thead><tr><th>#</th><th>Produit</th><th>Qté</th><th>Statut</th><th>Date</th></tr></thead>
+                    <tbody>
+                        {% for c in commandes %}
+                        <tr>
+                            <td><a href="{% url 'detail_commande' c.pk %}">#{{ c.pk }}</a></td>
+                            <td>{{ c.produit.nom }}</td>
+                            <td>{{ c.quantite }}</td>
+                            <td><span class="badge badge-{{ c.statut }}">{{ c.get_statut_display }}</span></td>
+                            <td class="text-muted small">{{ c.date_commande|date:"d/m/Y" }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="5" class="text-center text-muted py-2">Aucune commande.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<a href="{% url 'liste_fournisseurs' %}" class="btn btn-outline-secondary mt-2">
+    <i class="bi bi-arrow-left"></i> Retour
+</a>
+{% endblock %}

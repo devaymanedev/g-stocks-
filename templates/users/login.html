@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+<!--
+  login.html - Page de connexion de G-Stocks
+  Hérite de base.html (navbar + messages flash + footer sont inclus automatiquement).
+  Affiche le formulaire FormulaireConnexion défini dans users/forms.py.
+-->
+
+{% block titre %}Connexion{% endblock %}
+
+{% block styles_supplementaires %}
+<style>
+    /* ---- Styles de la page de connexion ---- */
+
+    .page-connexion {
+        max-width: 420px;
+        margin: 40px auto;
+        background: white;
+        border-radius: 8px;
+        padding: 40px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    }
+
+    .page-connexion h1 {
+        text-align: center;
+        color: #2c3e50;
+        margin-bottom: 8px;
+        font-size: 1.8rem;
+    }
+
+    .page-connexion .sous-titre {
+        text-align: center;
+        color: #888;
+        margin-bottom: 28px;
+        font-size: 0.95rem;
+    }
+
+    /* ---- Chaque champ du formulaire ---- */
+    .champ {
+        margin-bottom: 20px;
+    }
+
+    .champ label {
+        display: block;
+        font-weight: bold;
+        color: #444;
+        margin-bottom: 6px;
+        font-size: 0.95rem;
+    }
+
+    .champ input {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 1rem;
+        outline: none;
+        transition: border-color 0.2s;
+    }
+
+    .champ input:focus {
+        border-color: #1abc9c;
+        box-shadow: 0 0 0 2px rgba(26, 188, 156, 0.2);
+    }
+
+    /* ---- Erreurs de champ ---- */
+    .erreurs-champ {
+        list-style: none;
+        color: #dc3545;
+        font-size: 0.85rem;
+        margin-top: 4px;
+        padding: 0;
+    }
+
+    /* ---- Bouton de connexion ---- */
+    .btn-soumettre {
+        width: 100%;
+        padding: 12px;
+        background-color: #1abc9c;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.2s;
+        margin-top: 8px;
+    }
+
+    .btn-soumettre:hover { background-color: #16a085; }
+
+    /* ---- Lien vers inscription ---- */
+    .lien-inscription {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 0.9rem;
+        color: #666;
+    }
+
+    .lien-inscription a {
+        color: #1abc9c;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .lien-inscription a:hover { text-decoration: underline; }
+
+    .separateur {
+        border: none;
+        border-top: 1px solid #eee;
+        margin: 24px 0;
+    }
+</style>
+{% endblock %}
+
+{% block contenu %}
+
+<div class="page-connexion">
+
+    <h1>Connexion</h1>
+    <p class="sous-titre">Accédez à votre espace G-Stocks</p>
+
+    <!--
+      Formulaire HTML :
+        action=""  → envoie vers la même URL (la vue connexion() traitera le POST)
+        method="post" → envoie les données dans le corps de la requête (pas dans l'URL)
+    -->
+    <form action="" method="post" novalidate>
+
+        <!--
+          {% csrf_token %} est OBLIGATOIRE sur tout formulaire POST en Django.
+          Il génère un champ caché avec un token anti-falsification de requête.
+          Sans ça, Django rejette la soumission du formulaire (erreur 403).
+        -->
+        {% csrf_token %}
+
+        <!-- Champ : Nom d'utilisateur -->
+        <div class="champ">
+            <label for="{{ formulaire.nom_utilisateur.id_for_label }}">
+                {{ formulaire.nom_utilisateur.label }}
+            </label>
+
+            {{ formulaire.nom_utilisateur }}
+
+            <!-- Affichage des erreurs de validation Django pour ce champ -->
+            {% if formulaire.nom_utilisateur.errors %}
+                <ul class="erreurs-champ">
+                    {% for erreur in formulaire.nom_utilisateur.errors %}
+                        <li>{{ erreur }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+
+        <!-- Champ : Mot de passe -->
+        <div class="champ">
+            <label for="{{ formulaire.mot_de_passe.id_for_label }}">
+                {{ formulaire.mot_de_passe.label }}
+            </label>
+
+            {{ formulaire.mot_de_passe }}
+
+            {% if formulaire.mot_de_passe.errors %}
+                <ul class="erreurs-champ">
+                    {% for erreur in formulaire.mot_de_passe.errors %}
+                        <li>{{ erreur }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+
+        <!-- Bouton de soumission -->
+        <button type="submit" class="btn-soumettre">
+            Se connecter
+        </button>
+
+    </form>
+
+    <hr class="separateur">
+
+    <!-- Lien vers l'inscription si l'utilisateur n'a pas de compte -->
+    <p class="lien-inscription">
+        Pas encore de compte ?
+        <a href="{% url 'register' %}">Créer un compte client</a>
+    </p>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block titre %}{{ titre }}{% endblock %}
+
+{% block contenu %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'liste_produits' %}">Produits</a></li>
+        {% if mode == 'modification' %}
+        <li class="breadcrumb-item"><a href="{% url 'detail_produit' objet.pk %}">{{ objet.nom }}</a></li>
+        {% endif %}
+        <li class="breadcrumb-item active">{{ titre }}</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header"><i class="bi bi-box-seam"></i> {{ titre }}</div>
+            <div class="card-body">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+
+                    <div class="row">
+                        {# Colonne gauche #}
+                        <div class="col-md-6">
+                            {% for champ in formulaire %}
+                                {% if champ.name in 'nom,description,reference,emplacement' %}
+                                <div class="mb-3">
+                                    <label for="{{ champ.id_for_label }}" class="form-label fw-semibold">
+                                        {{ champ.label }}
+                                    </label>
+                                    {{ champ }}
+                                    {% for erreur in champ.errors %}
+                                        <div class="invalid-feedback d-block">{{ erreur }}</div>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+
+                        {# Colonne droite #}
+                        <div class="col-md-6">
+                            {% for champ in formulaire %}
+                                {% if champ.name in 'prix,quantite,seuil_alerte,categorie,fournisseur' %}
+                                <div class="mb-3">
+                                    <label for="{{ champ.id_for_label }}" class="form-label fw-semibold">
+                                        {{ champ.label }}
+                                    </label>
+                                    {{ champ }}
+                                    {% if champ.help_text %}
+                                        <div class="form-text">{{ champ.help_text }}</div>
+                                    {% endif %}
+                                    {% for erreur in champ.errors %}
+                                        <div class="invalid-feedback d-block">{{ erreur }}</div>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-2">
+                        <button type="submit" class="btn btn-gs-vert">
+                            <i class="bi bi-check-lg"></i>
+                            {% if mode == 'ajout' %}Ajouter le produit{% else %}Enregistrer les modifications{% endif %}
+                        </button>
+                        <a href="{% if mode == 'modification' %}{% url 'detail_produit' objet.pk %}{% else %}{% url 'liste_produits' %}{% endif %}"
+                           class="btn btn-outline-secondary">
+                            <i class="bi bi-x"></i> Annuler
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

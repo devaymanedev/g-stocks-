@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block titre %}{{ produit.nom }}{% endblock %}
+
+{% block contenu %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'liste_produits' %}">Produits</a></li>
+        <li class="breadcrumb-item active">{{ produit.nom }}</li>
+    </ol>
+</nav>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-box-seam"></i> {{ produit.nom }}</span>
+                <div class="d-flex gap-1">
+                    {% if user.est_admin or user.est_employe %}
+                    <a href="{% url 'modifier_produit' produit.pk %}" class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-pencil"></i> Modifier
+                    </a>
+                    {% endif %}
+                    {% if user.est_admin %}
+                    <a href="{% url 'supprimer_produit' produit.pk %}" class="btn btn-sm btn-outline-danger">
+                        <i class="bi bi-trash"></i>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-5 text-muted">Référence</dt>
+                    <dd class="col-7">{{ produit.reference|default:"—" }}</dd>
+
+                    <dt class="col-5 text-muted">Catégorie</dt>
+                    <dd class="col-7">
+                        <a href="{% url 'detail_categorie' produit.categorie.pk %}">{{ produit.categorie.nom }}</a>
+                    </dd>
+
+                    <dt class="col-5 text-muted">Fournisseur</dt>
+                    <dd class="col-7">
+                        {% if produit.fournisseur %}
+                            <a href="{% url 'detail_fournisseur' produit.fournisseur.pk %}">{{ produit.fournisseur.nom }}</a>
+                        {% else %}—{% endif %}
+                    </dd>
+
+                    <dt class="col-5 text-muted">Prix unitaire</dt>
+                    <dd class="col-7 fw-bold">{{ produit.prix }} €</dd>
+
+                    <dt class="col-5 text-muted">Stock actuel</dt>
+                    <dd class="col-7">
+                        {% if produit.est_en_alerte %}
+                            <span class="badge bg-danger fs-6">
+                                <i class="bi bi-exclamation-triangle"></i> {{ produit.quantite }} unités
+                            </span>
+                        {% else %}
+                            <span class="badge bg-success fs-6">{{ produit.quantite }} unités</span>
+                        {% endif %}
+                    </dd>
+
+                    <dt class="col-5 text-muted">Seuil d'alerte</dt>
+                    <dd class="col-7">{{ produit.seuil_alerte }} unités</dd>
+
+                    <dt class="col-5 text-muted">Valeur stock</dt>
+                    <dd class="col-7 fw-bold text-success">{{ produit.valeur_stock }} €</dd>
+
+                    <dt class="col-5 text-muted">Emplacement</dt>
+                    <dd class="col-7">{{ produit.emplacement|default:"—" }}</dd>
+
+                    <dt class="col-5 text-muted">Ajouté le</dt>
+                    <dd class="col-7 text-muted">{{ produit.date_ajout|date:"d/m/Y" }}</dd>
+                </dl>
+
+                {% if produit.description %}
+                <hr>
+                <p class="text-muted mb-0">{{ produit.description }}</p>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if user.est_admin or user.est_employe %}
+        <a href="{% url 'ajouter_mouvement' %}?produit={{ produit.pk }}" class="btn btn-gs-vert btn-sm mb-3">
+            <i class="bi bi-arrow-left-right"></i> Enregistrer un mouvement
+        </a>
+        {% endif %}
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-clock-history"></i> Derniers mouvements
+            </div>
+            <div class="table-responsive">
+                <table class="table table-sm mb-0">
+                    <thead><tr><th>Type</th><th>Qté</th><th>Date</th><th>Par</th></tr></thead>
+                    <tbody>
+                        {% for m in mouvements %}
+                        <tr>
+                            <td>
+                                {% if m.type_mouvement == 'entree' %}
+                                    <span class="badge bg-success">Entrée</span>
+                                {% elif m.type_mouvement == 'sortie' %}
+                                    <span class="badge bg-danger">Sortie</span>
+                                {% else %}
+                                    <span class="badge bg-warning text-dark">Ajust.</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ m.quantite }}</td>
+                            <td class="text-muted small">{{ m.date_mouvement|date:"d/m H:i" }}</td>
+                            <td class="text-muted small">{{ m.effectue_par.username|default:"—" }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="4" class="text-center text-muted py-3">Aucun mouvement.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% if mouvements %}
+            <div class="card-footer text-end">
+                <a href="{% url 'liste_mouvements' %}?produit={{ produit.pk }}" class="small">
+                    Voir tout <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<a href="{% url 'liste_produits' %}" class="btn btn-outline-secondary mt-2">
+    <i class="bi bi-arrow-left"></i> Retour à la liste
+</a>
+{% endblock %}

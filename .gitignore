@@ -1,0 +1,52 @@
+# Environnement virtuel Python (ne pas partager, chacun crée le sien)
+venv/
+env/
+.env/
+.venv/
+
+# Base de données SQLite (chacun aura la sienne vide)
+*.sqlite3
+db.sqlite3
+
+# Fichiers compilés Python (générés automatiquement)
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyc
+
+# Fichiers de configuration secrets
+.env
+*.env
+local_settings.py
+
+# Fichiers médias uploadés (images produits, photos profil)
+media/
+
+# Fichiers statiques collectés
+staticfiles/
+static_collected/
+
+# Fichiers système Windows
+Thumbs.db
+desktop.ini
+
+# Fichiers système Mac
+.DS_Store
+
+# Éditeurs de code
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Fichiers de logs
+*.log
+logs/
+
+# Fichiers de couverture de tests
+.coverage
+htmlcov/
+
+# Fichiers temporaires
+*.tmp
+*.bak

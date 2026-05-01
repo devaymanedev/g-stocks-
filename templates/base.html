@@ -1,0 +1,195 @@
+{# base.html - Template de base Bootstrap 5 de G-Stocks #}
+{# Tous les templates héritent de celui-ci avec : extends "base.html" #}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titre %}G-Stocks{% endblock %} | Gestion de Stock</title>
+
+    {# Bootstrap 5 CSS #}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    {# Bootstrap Icons #}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --gs-vert:      #1abc9c;
+            --gs-vert-fonce:#16a085;
+            --gs-bleu:      #2c3e50;
+            --gs-bleu-clair:#34495e;
+        }
+
+        body { background-color: #f0f2f5; }
+
+        /* ---- Navbar ---- */
+        .navbar { background-color: var(--gs-bleu) !important; }
+        .navbar-brand { color: var(--gs-vert) !important; font-weight: 700; font-size: 1.4rem; }
+        .navbar .nav-link, .navbar .navbar-text { color: #ecf0f1 !important; }
+
+        /* ---- Sidebar ---- */
+        .sidebar {
+            min-height: calc(100vh - 56px);
+            background-color: var(--gs-bleu);
+            padding-top: 1rem;
+            position: sticky;
+            top: 56px;
+        }
+
+        .sidebar .nav-link {
+            color: #bdc3c7;
+            padding: .45rem 1rem;
+            border-radius: 6px;
+            margin: 2px 8px;
+            font-size: .9rem;
+            transition: background .15s;
+        }
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active { background-color: var(--gs-bleu-clair); color: #fff; }
+        .sidebar .nav-link i { width: 20px; }
+
+        .sidebar-heading {
+            color: #7f8c8d;
+            font-size: .72rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: .6rem 1rem .2rem;
+            margin-top: .5rem;
+        }
+
+        /* ---- Main content ---- */
+        .main-content { padding: 1.5rem; min-height: calc(100vh - 56px); }
+
+        /* ---- Cards ---- */
+        .card { border: none; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+        .card-header { background-color: #fff; border-bottom: 2px solid #f0f2f5; font-weight: 600; }
+
+        /* ---- Badges de statut ---- */
+        .badge-en_attente  { background-color: #f39c12; }
+        .badge-confirmee   { background-color: #3498db; }
+        .badge-expediee    { background-color: #9b59b6; }
+        .badge-livree      { background-color: #27ae60; }
+        .badge-annulee     { background-color: #e74c3c; }
+
+        /* ---- Boutons G-Stocks ---- */
+        .btn-gs-vert { background-color: var(--gs-vert); color: #fff; border: none; }
+        .btn-gs-vert:hover { background-color: var(--gs-vert-fonce); color: #fff; }
+
+        /* ---- Table ---- */
+        .table th { background-color: #f8f9fa; font-size: .85rem; text-transform: uppercase; letter-spacing: .5px; }
+
+        /* ---- Breadcrumb ---- */
+        .breadcrumb { background: transparent; padding: 0; margin-bottom: 1rem; font-size: .875rem; }
+
+        /* ---- Flash messages auto-hide ---- */
+        .alert { position: relative; }
+    </style>
+
+    {% block styles_supplementaires %}{% endblock %}
+</head>
+<body>
+
+{# ============================================================ #}
+{# NAVBAR SUPÉRIEURE                                            #}
+{# ============================================================ #}
+<nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="{% url 'accueil' %}">
+            <i class="bi bi-boxes"></i> G-Stocks
+        </a>
+
+        {# Bouton hamburger mobile #}
+        <button class="navbar-toggler border-secondary" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <i class="bi bi-list text-light fs-4"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center gap-2">
+                {% if user.is_authenticated %}
+                    <li class="nav-item">
+                        <span class="navbar-text">
+                            <i class="bi bi-person-circle"></i>
+                            {{ user.get_full_name|default:user.username }}
+                        </span>
+                    </li>
+                    <li class="nav-item">
+                        <span class="badge rounded-pill" style="background:var(--gs-vert)">
+                            {{ user.get_role_display }}
+                        </span>
+                    </li>
+                    {# Badge d'alerte stock : visible pour admin et employé seulement #}
+                    {% if nb_alertes > 0 %}
+                    {% if user.est_admin or user.est_employe %}
+                    <li class="nav-item">
+                        <a href="{% url 'alertes_stock' %}" class="btn btn-sm btn-outline-warning position-relative" title="{{ nb_alertes }} produit(s) en alerte de stock">
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size:.65rem">
+                                {{ nb_alertes }}
+                            </span>
+                        </a>
+                    </li>
+                    {% endif %}
+                    {% endif %}
+                    <li class="nav-item">
+                        <form action="{% url 'logout' %}" method="post" class="d-inline">
+                            {% csrf_token %}
+                            <button class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-box-arrow-right"></i> Déconnexion
+                            </button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Connexion</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'register' %}">S'inscrire</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+{# Espace sous la navbar fixe #}
+<div style="margin-top: 56px;"></div>
+
+{# ============================================================ #}
+{# LAYOUT : SIDEBAR + CONTENU                                   #}
+{# ============================================================ #}
+<div class="container-fluid p-0">
+    <div class="row g-0">
+
+        {# Sidebar : uniquement pour les utilisateurs connectés #}
+        {% if user.is_authenticated %}
+        <div class="col-md-2 col-lg-2 sidebar d-none d-md-block">
+            {% include 'includes/sidebar.html' %}
+        </div>
+        <main class="col-md-10 col-lg-10 main-content">
+        {% else %}
+        <main class="col-12 main-content">
+        {% endif %}
+
+            {# Messages flash #}
+            {% include 'includes/messages_flash.html' %}
+
+            {# Contenu de la page enfant #}
+            {% block contenu %}{% endblock %}
+
+        </main>
+    </div>
+</div>
+
+{# Bootstrap 5 JS (Bundle = Popper inclus) #}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // Auto-disparition des messages flash après 5 secondes
+    setTimeout(function () {
+        document.querySelectorAll('.alert-dismissible').forEach(function (el) {
+            var bsAlert = bootstrap.Alert.getOrCreateInstance(el);
+            bsAlert.close();
+        });
+    }, 5000);
+</script>
+
+{% block scripts_supplementaires %}{% endblock %}
+</body>
+</html>

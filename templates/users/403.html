@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+<!--
+  403.html - Page d'accès refusé
+  Affichée quand un utilisateur tente d'accéder à une page
+  pour laquelle il n'a pas les permissions.
+-->
+
+{% block titre %}Accès refusé{% endblock %}
+
+{% block styles_supplementaires %}
+<style>
+    .page-403 {
+        text-align: center;
+        padding: 60px 20px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .code-erreur {
+        font-size: 6rem;
+        font-weight: bold;
+        color: #e74c3c;
+        line-height: 1;
+        margin-bottom: 12px;
+    }
+
+    .page-403 h2 {
+        font-size: 1.6rem;
+        color: #2c3e50;
+        margin-bottom: 12px;
+    }
+
+    .page-403 p {
+        color: #666;
+        font-size: 1rem;
+        margin-bottom: 32px;
+        max-width: 480px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .liens-retour {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .btn-retour {
+        display: inline-block;
+        padding: 12px 28px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: opacity 0.2s;
+    }
+
+    .btn-retour:hover { opacity: 0.8; }
+
+    .btn-accueil {
+        background-color: #2c3e50;
+        color: white;
+    }
+
+    .btn-dashboard {
+        background-color: #1abc9c;
+        color: white;
+    }
+
+    .info-role {
+        background: #fff3cd;
+        border: 1px solid #ffc107;
+        border-radius: 6px;
+        padding: 12px 16px;
+        margin: 24px auto;
+        max-width: 400px;
+        font-size: 0.9rem;
+        color: #856404;
+    }
+</style>
+{% endblock %}
+
+{% block contenu %}
+
+<div class="page-403">
+
+    <!-- Code d'erreur HTTP -->
+    <div class="code-erreur">403</div>
+
+    <h2>Accès refusé</h2>
+
+    <p>
+        Vous n'avez pas les permissions nécessaires pour accéder à cette page.
+        Cette section est réservée à un autre rôle utilisateur.
+    </p>
+
+    {% if user.is_authenticated %}
+        <!-- Utilisateur connecté mais sans droits -->
+        <div class="info-role">
+            Vous êtes connecté en tant que <strong>{{ user.get_role_display }}</strong>.
+            Cette page requiert des droits supplémentaires.
+        </div>
+
+        <div class="liens-retour">
+            <!-- Lien vers son propre dashboard -->
+            {% if user.est_admin %}
+                <a href="{% url 'dashboard_admin' %}" class="btn-retour btn-dashboard">
+                    Mon tableau de bord
+                </a>
+            {% elif user.est_employe %}
+                <a href="{% url 'dashboard_employe' %}" class="btn-retour btn-dashboard">
+                    Mon tableau de bord
+                </a>
+            {% else %}
+                <a href="{% url 'dashboard_client' %}" class="btn-retour btn-dashboard">
+                    Mon tableau de bord
+                </a>
+            {% endif %}
+
+            <a href="{% url 'accueil' %}" class="btn-retour btn-accueil">
+                Accueil
+            </a>
+        </div>
+
+    {% else %}
+        <!-- Visiteur non connecté -->
+        <div class="info-role">
+            Vous devez vous connecter pour accéder au contenu protégé.
+        </div>
+
+        <div class="liens-retour">
+            <a href="{% url 'login' %}" class="btn-retour btn-dashboard">
+                Se connecter
+            </a>
+            <a href="{% url 'accueil' %}" class="btn-retour btn-accueil">
+                Accueil
+            </a>
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

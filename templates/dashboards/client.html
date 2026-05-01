@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+{% block titre %}Mon espace client{% endblock %}
+
+{% block contenu %}
+
+{# ---- Hero ---- #}
+<div class="p-4 rounded-3 mb-4 text-white" style="background:linear-gradient(135deg,#1abc9c,#16a085)">
+    <span class="badge mb-2" style="background:rgba(255,255,255,.25)">Client</span>
+    <h2 class="mb-1"><i class="bi bi-person-circle"></i> Mon espace</h2>
+    <p class="mb-0 opacity-75">
+        Bienvenue, {{ user.get_full_name|default:user.username }} —
+        membre depuis {{ user.date_joined|date:"F Y" }}.
+    </p>
+</div>
+
+{# ---- 2 Stats cards ---- #}
+<div class="row g-3 mb-4">
+
+    <div class="col-sm-6">
+        <div class="card h-100 border-start border-primary border-3">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p class="text-muted small mb-1">Total mes commandes</p>
+                        <h2 class="fw-bold mb-0">{{ nb_commandes_total }}</h2>
+                    </div>
+                    <span class="fs-1 text-primary opacity-25"><i class="bi bi-receipt"></i></span>
+                </div>
+                <a href="{% url 'liste_commandes' %}" class="small text-primary">Voir l'historique →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6">
+        <div class="card h-100 border-start border-warning border-3">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p class="text-muted small mb-1">Commandes en cours</p>
+                        <h2 class="fw-bold mb-0 {% if nb_commandes_en_cours > 0 %}text-warning{% endif %}">
+                            {{ nb_commandes_en_cours }}
+                        </h2>
+                    </div>
+                    <span class="fs-1 text-warning opacity-25"><i class="bi bi-cart3"></i></span>
+                </div>
+                <a href="{% url 'ajouter_commande' %}" class="small text-warning">Passer une commande →</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{# ---- Tableau des dernières commandes ---- #}
+<div class="row g-3 mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-clock-history"></i> Mes dernières commandes</span>
+                <a href="{% url 'ajouter_commande' %}" class="btn btn-sm btn-gs-vert">
+                    <i class="bi bi-plus-lg"></i> Passer commande
+                </a>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Produit</th>
+                            <th>Quantité</th>
+                            <th>Statut</th>
+                            <th>Date</th>
+                            <th class="text-end">Détail</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for c in mes_commandes %}
+                        <tr {% if c.est_en_retard %}class="table-warning"{% endif %}>
+                            <td class="text-muted small">#{{ c.pk }}</td>
+                            <td><strong>{{ c.produit.nom }}</strong></td>
+                            <td>{{ c.quantite }} unités</td>
+                            <td>
+                                <span class="badge badge-{{ c.statut }}">{{ c.get_statut_display }}</span>
+                                {% if c.est_en_retard %}
+                                <span class="badge bg-warning text-dark ms-1"><i class="bi bi-clock"></i> Retard</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-muted small">{{ c.date_commande|date:"d/m/Y" }}</td>
+                            <td class="text-end">
+                                <a href="{% url 'detail_commande' c.pk %}" class="btn btn-sm btn-outline-secondary">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">
+                                <i class="bi bi-inbox fs-2 d-block mb-2"></i>
+                                Vous n'avez pas encore passé de commande.
+                                <div class="mt-2">
+                                    <a href="{% url 'ajouter_commande' %}" class="btn btn-gs-vert">
+                                        <i class="bi bi-cart-plus"></i> Passer ma première commande
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% if nb_commandes_total > 5 %}
+            <div class="card-footer text-center">
+                <a href="{% url 'liste_commandes' %}" class="text-muted small">
+                    Voir toutes mes commandes ({{ nb_commandes_total }})
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{# ---- Liens rapides ---- #}
+<div class="row g-3">
+
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <span class="fs-2"><i class="bi bi-box-seam text-success"></i></span>
+                    <div>
+                        <h6 class="mb-0">Catalogue produits</h6>
+                        <small class="text-muted">Consulter les produits disponibles</small>
+                    </div>
+                </div>
+                <a href="{% url 'liste_produits' %}" class="btn btn-gs-vert">
+                    <i class="bi bi-search"></i> Parcourir le catalogue
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <span class="fs-2"><i class="bi bi-cart3 text-primary"></i></span>
+                    <div>
+                        <h6 class="mb-0">Nouvelle commande</h6>
+                        <small class="text-muted">Commander un produit du catalogue</small>
+                    </div>
+                </div>
+                <a href="{% url 'ajouter_commande' %}" class="btn btn-gs-vert">
+                    <i class="bi bi-plus-lg"></i> Passer commande
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

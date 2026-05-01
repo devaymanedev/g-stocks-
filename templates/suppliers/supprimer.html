@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block titre %}Supprimer fournisseur{% endblock %}
+
+{% block contenu %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <i class="bi bi-exclamation-triangle"></i> Confirmer la suppression
+            </div>
+            <div class="card-body">
+                <p>Vous allez supprimer le fournisseur :</p>
+                <p class="fs-5 fw-bold text-danger">« {{ fournisseur.nom }} »</p>
+                <div class="alert alert-warning">
+                    <i class="bi bi-info-circle"></i>
+                    Si des produits ou commandes sont liés à ce fournisseur,
+                    la suppression sera <strong>impossible</strong>.
+                </div>
+                <form method="post" class="d-flex gap-2">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Confirmer</button>
+                    <a href="{% url 'detail_fournisseur' fournisseur.pk %}" class="btn btn-outline-secondary">Annuler</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

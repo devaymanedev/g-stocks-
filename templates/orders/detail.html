@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block titre %}Commande #{{ commande.pk }}{% endblock %}
+
+{% block contenu %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'liste_commandes' %}">Commandes</a></li>
+        <li class="breadcrumb-item active">Commande #{{ commande.pk }}</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-cart3"></i> Commande #{{ commande.pk }}</span>
+                <div class="d-flex gap-1">
+                    {% if user.est_admin or user.est_employe %}
+                    <a href="{% url 'modifier_commande' commande.pk %}" class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-pencil"></i> Modifier
+                    </a>
+                    {% endif %}
+                    {% if user.est_admin %}
+                    <a href="{% url 'supprimer_commande' commande.pk %}" class="btn btn-sm btn-outline-danger">
+                        <i class="bi bi-trash"></i>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <span class="badge badge-{{ commande.statut }} fs-6">{{ commande.get_statut_display }}</span>
+                    {% if commande.est_en_retard %}
+                    <span class="badge bg-warning text-dark ms-1"><i class="bi bi-clock"></i> En retard</span>
+                    {% endif %}
+                </div>
+
+                <dl class="row">
+                    <dt class="col-5 text-muted">Produit</dt>
+                    <dd class="col-7"><a href="{% url 'detail_produit' commande.produit.pk %}">{{ commande.produit.nom }}</a></dd>
+
+                    <dt class="col-5 text-muted">Fournisseur</dt>
+                    <dd class="col-7"><a href="{% url 'detail_fournisseur' commande.fournisseur.pk %}">{{ commande.fournisseur.nom }}</a></dd>
+
+                    <dt class="col-5 text-muted">Quantité commandée</dt>
+                    <dd class="col-7 fw-bold">{{ commande.quantite }} unités</dd>
+
+                    <dt class="col-5 text-muted">Prix unitaire</dt>
+                    <dd class="col-7">{{ commande.prix_unitaire|default:"—" }}{% if commande.prix_unitaire %} €{% endif %}</dd>
+
+                    <dt class="col-5 text-muted">Montant total</dt>
+                    <dd class="col-7 fw-bold text-success">
+                        {% if commande.montant_total %}{{ commande.montant_total }} €{% else %}—{% endif %}
+                    </dd>
+
+                    <dt class="col-5 text-muted">Date de commande</dt>
+                    <dd class="col-7">{{ commande.date_commande|date:"d/m/Y à H:i" }}</dd>
+
+                    <dt class="col-5 text-muted">Livraison prévue</dt>
+                    <dd class="col-7">{{ commande.date_livraison_prevue|date:"d/m/Y"|default:"—" }}</dd>
+
+                    <dt class="col-5 text-muted">Livraison réelle</dt>
+                    <dd class="col-7">{{ commande.date_livraison_reelle|date:"d/m/Y"|default:"—" }}</dd>
+
+                    <dt class="col-5 text-muted">Créée par</dt>
+                    <dd class="col-7 text-muted">{{ commande.cree_par.get_full_name|default:commande.cree_par.username|default:"—" }}</dd>
+
+                    {% if commande.notes %}
+                    <dt class="col-5 text-muted">Notes</dt>
+                    <dd class="col-7">{{ commande.notes }}</dd>
+                    {% endif %}
+                </dl>
+            </div>
+        </div>
+
+        <a href="{% url 'liste_commandes' %}" class="btn btn-outline-secondary mt-2">
+            <i class="bi bi-arrow-left"></i> Retour
+        </a>
+    </div>
+</div>
+{% endblock %}

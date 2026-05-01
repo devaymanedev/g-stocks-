@@ -1,0 +1,24 @@
+{# includes/messages_flash.html - Messages flash Bootstrap 5 #}
+{# Inclus automatiquement dans base.html #}
+
+{% if messages %}
+    <div class="mb-3">
+        {% for message in messages %}
+            {# message.tags contient la classe Bootstrap (success, danger, warning, info) #}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {# Icône selon le type de message #}
+                {% if message.tags == 'success' %}
+                    <i class="bi bi-check-circle-fill me-2"></i>
+                {% elif message.tags == 'danger' %}
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                {% elif message.tags == 'warning' %}
+                    <i class="bi bi-exclamation-circle-fill me-2"></i>
+                {% else %}
+                    <i class="bi bi-info-circle-fill me-2"></i>
+                {% endif %}
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}

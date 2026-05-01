@@ -1,0 +1,263 @@
+{% extends "base.html" %}
+{% block titre %}Rapport général{% endblock %}
+
+{% block contenu %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h4 class="mb-0"><i class="bi bi-graph-up text-primary"></i> Rapport général</h4>
+        <small class="text-muted">Du {{ date_debut|date:"d/m/Y" }} au {{ date_fin|date:"d/m/Y" }}</small>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{% url 'export_rapport_pdf' %}" class="btn btn-sm btn-outline-danger">
+            <i class="bi bi-file-pdf"></i> PDF
+        </a>
+    </div>
+</div>
+
+{# ---- Filtre de dates ---- #}
+<div class="card mb-4">
+    <div class="card-body py-2">
+        <form method="get" class="row g-2 align-items-center">
+            <div class="col-auto">
+                <label class="form-label small mb-0">Du</label>
+                <input type="date" name="date_debut" value="{{ date_debut|date:'Y-m-d' }}"
+                       class="form-control form-control-sm">
+            </div>
+            <div class="col-auto">
+                <label class="form-label small mb-0">Au</label>
+                <input type="date" name="date_fin" value="{{ date_fin|date:'Y-m-d' }}"
+                       class="form-control form-control-sm">
+            </div>
+            <div class="col-auto" style="margin-top:1.5rem">
+                <button class="btn btn-sm btn-outline-secondary" type="submit">
+                    <i class="bi bi-filter"></i> Filtrer
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{# ---- KPIs globaux ---- #}
+<h5 class="mb-3 text-muted small text-uppercase letter-spacing-1">Inventaire global</h5>
+<div class="row g-3 mb-4">
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card border-start border-success border-3 h-100">
+            <div class="card-body">
+                <p class="text-muted small mb-1">Total produits</p>
+                <h3 class="fw-bold mb-0">{{ total_produits }}</h3>
+                <small class="text-muted">{{ nb_categories }} catégorie{{ nb_categories|pluralize }}</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card border-start border-primary border-3 h-100">
+            <div class="card-body">
+                <p class="text-muted small mb-1">Valeur totale du stock</p>
+                <h3 class="fw-bold mb-0">{{ valeur_stock|floatformat:2 }} €</h3>
+                <small class="text-muted">{{ nb_fournisseurs }} fournisseur{{ nb_fournisseurs|pluralize }}</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card border-start border-danger border-3 h-100">
+            <div class="card-body">
+                <p class="text-muted small mb-1">Produits en alerte</p>
+                <h3 class="fw-bold mb-0 {% if nb_produits_alerte > 0 %}text-danger{% endif %}">
+                    {{ nb_produits_alerte }}
+                </h3>
+                <a href="{% url 'alertes_stock' %}" class="small text-danger">Voir les alertes →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card border-start border-warning border-3 h-100">
+            <div class="card-body">
+                <p class="text-muted small mb-1">Activité sur la période</p>
+                <h3 class="fw-bold mb-0">{{ nb_mouvements }}</h3>
+                <small class="text-muted">mouvements de stock</small>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{# ---- KPIs de la période ---- #}
+<h5 class="mb-3 text-muted small text-uppercase">Commandes sur la période</h5>
+<div class="row g-3 mb-4">
+
+    <div class="col-sm-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <p class="text-muted small mb-1">Nombre de commandes</p>
+                <h3 class="fw-bold mb-0">{{ nb_commandes }}</h3>
+                {% for s in commandes_par_statut %}
+                <span class="badge badge-{{ s.statut }} me-1">{{ s.nb }} {{ s.statut }}</span>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <p class="text-muted small mb-1">Montant total commandé</p>
+                <h3 class="fw-bold mb-0">{{ valeur_commandes|floatformat:2 }} €</h3>
+                <small class="text-muted">sur la période sélectionnée</small>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{# ---- Graphiques ---- #}
+<div class="row g-3 mb-4">
+
+    <div class="col-md-5">
+        <div class="card h-100">
+            <div class="card-header">
+                <i class="bi bi-pie-chart text-primary"></i> Produits par catégorie
+            </div>
+            <div class="card-body d-flex align-items-center justify-content-center" style="min-height:260px">
+                <canvas id="chartCategories"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <div class="card h-100">
+            <div class="card-header">
+                <i class="bi bi-bar-chart text-success"></i> Mouvements par jour sur la période
+            </div>
+            <div class="card-body" style="min-height:260px">
+                <canvas id="chartMouvements"></canvas>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{# ---- Top produits + boutons export ---- #}
+<div class="row g-3">
+
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-trophy text-warning"></i> Top 5 produits par valeur de stock
+            </div>
+            <div class="table-responsive">
+                <table class="table table-sm table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Produit</th>
+                            <th>Catégorie</th>
+                            <th>Prix</th>
+                            <th>Stock</th>
+                            <th class="text-end">Valeur</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in top_produits %}
+                        <tr>
+                            <td><a href="{% url 'detail_produit' p.pk %}">{{ p.nom }}</a></td>
+                            <td class="text-muted small">{{ p.categorie.nom }}</td>
+                            <td class="small">{{ p.prix }} €</td>
+                            <td class="small">{{ p.quantite }}</td>
+                            <td class="text-end fw-bold">{{ p.valeur|floatformat:2 }} €</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="5" class="text-center text-muted py-3">Aucun produit.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-download"></i> Exports
+            </div>
+            <div class="card-body">
+                <p class="small text-muted mb-3">Télécharger les données au format PDF ou Excel.</p>
+
+                <div class="d-grid gap-2">
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'export_produits_pdf' %}" class="btn btn-outline-danger flex-fill">
+                            <i class="bi bi-file-pdf"></i> Produits PDF
+                        </a>
+                        <a href="{% url 'export_produits_excel' %}" class="btn btn-outline-success flex-fill">
+                            <i class="bi bi-file-earmark-excel"></i> Produits Excel
+                        </a>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'export_commandes_pdf' %}" class="btn btn-outline-danger flex-fill">
+                            <i class="bi bi-file-pdf"></i> Commandes PDF
+                        </a>
+                        <a href="{% url 'export_commandes_excel' %}" class="btn btn-outline-success flex-fill">
+                            <i class="bi bi-file-earmark-excel"></i> Commandes Excel
+                        </a>
+                    </div>
+                    <a href="{% url 'export_rapport_pdf' %}" class="btn btn-danger">
+                        <i class="bi bi-file-pdf"></i> Rapport complet PDF
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts_supplementaires %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+    // ---- Graphique catégories (Doughnut) ----
+    new Chart(document.getElementById('chartCategories'), {
+        type: 'doughnut',
+        data: {
+            labels:   {{ categories_labels|safe }},
+            datasets: [{
+                data:            {{ categories_data|safe }},
+                backgroundColor: [
+                    '#1abc9c','#3498db','#e74c3c','#f39c12','#9b59b6',
+                    '#27ae60','#2980b9','#e67e22','#c0392b','#8e44ad'
+                ],
+                borderWidth: 2,
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } }
+        }
+    });
+
+    // ---- Graphique mouvements (Barres) ----
+    new Chart(document.getElementById('chartMouvements'), {
+        type: 'bar',
+        data: {
+            labels:   {{ mouvs_labels|safe }},
+            datasets: [{
+                label:           'Mouvements',
+                data:            {{ mouvs_data|safe }},
+                backgroundColor: 'rgba(26,188,156,0.7)',
+                borderColor:     '#16a085',
+                borderWidth:     1,
+                borderRadius:    4,
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+        }
+    });
+</script>
+{% endblock %}

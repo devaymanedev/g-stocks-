@@ -1,0 +1,96 @@
+{# includes/sidebar.html - Navigation latérale par rôle #}
+{# Inclus dans base.html avec : include 'includes/sidebar.html' #}
+
+<nav class="d-flex flex-column h-100">
+
+    {# --- Accueil --- #}
+    <a href="{% url 'accueil' %}" class="nav-link {% if request.resolver_match.url_name == 'accueil' %}active{% endif %}">
+        <i class="bi bi-house-door"></i> Accueil
+    </a>
+
+    {# ============================================================ #}
+    {# ADMIN et EMPLOYÉ : accès aux modules de gestion             #}
+    {# ============================================================ #}
+    {% if user.est_admin or user.est_employe %}
+
+        <div class="sidebar-heading">Stock</div>
+
+        <a href="{% url 'liste_produits' %}" class="nav-link {% if 'produit' in request.resolver_match.url_name %}active{% endif %}">
+            <i class="bi bi-box-seam"></i> Produits
+        </a>
+        <a href="{% url 'liste_categories' %}" class="nav-link {% if 'categorie' in request.resolver_match.url_name %}active{% endif %}">
+            <i class="bi bi-tags"></i> Catégories
+        </a>
+        <a href="{% url 'liste_mouvements' %}" class="nav-link {% if 'mouvement' in request.resolver_match.url_name %}active{% endif %}">
+            <i class="bi bi-arrow-left-right"></i> Mouvements
+        </a>
+
+        <div class="sidebar-heading">Achats</div>
+
+        <a href="{% url 'liste_fournisseurs' %}" class="nav-link {% if 'fournisseur' in request.resolver_match.url_name %}active{% endif %}">
+            <i class="bi bi-building"></i> Fournisseurs
+        </a>
+        <a href="{% url 'liste_commandes' %}" class="nav-link {% if 'commande' in request.resolver_match.url_name %}active{% endif %}">
+            <i class="bi bi-cart3"></i> Commandes
+        </a>
+
+        {# Rapports et alertes : admin uniquement pour rapports, tous pour alertes #}
+        <div class="sidebar-heading">Analyse</div>
+
+        <a href="{% url 'alertes_stock' %}" class="nav-link {% if request.resolver_match.url_name == 'alertes_stock' %}active{% endif %}">
+            <i class="bi bi-exclamation-triangle text-warning"></i> Alertes stock
+            {% if nb_alertes > 0 %}
+            <span class="badge rounded-pill bg-danger ms-1" style="font-size:.65rem">{{ nb_alertes }}</span>
+            {% endif %}
+        </a>
+
+        {% if user.est_admin %}
+            <a href="{% url 'rapport_general' %}" class="nav-link {% if request.resolver_match.url_name == 'rapport_general' %}active{% endif %}">
+                <i class="bi bi-graph-up"></i> Rapports
+            </a>
+
+            <div class="sidebar-heading">Administration</div>
+            <a href="/admin/" class="nav-link" target="_blank">
+                <i class="bi bi-gear"></i> Interface admin
+            </a>
+        {% endif %}
+
+    {# ============================================================ #}
+    {# CLIENT : accès limité                                       #}
+    {# ============================================================ #}
+    {% elif user.est_client %}
+
+        <div class="sidebar-heading">Catalogue</div>
+
+        <a href="{% url 'liste_produits' %}" class="nav-link {% if 'produit' in request.resolver_match.url_name %}active{% endif %}">
+            <i class="bi bi-box-seam"></i> Produits
+        </a>
+
+        <div class="sidebar-heading">Mes commandes</div>
+
+        <a href="{% url 'liste_commandes' %}" class="nav-link {% if 'commande' in request.resolver_match.url_name %}active{% endif %}">
+            <i class="bi bi-cart3"></i> Mes commandes
+        </a>
+        <a href="{% url 'ajouter_commande' %}" class="nav-link">
+            <i class="bi bi-plus-circle"></i> Passer commande
+        </a>
+
+    {% endif %}
+
+    {# --- Dashboard (tous les rôles) --- #}
+    <div class="sidebar-heading">Mon espace</div>
+    {% if user.est_admin %}
+        <a href="{% url 'dashboard_admin' %}" class="nav-link">
+            <i class="bi bi-speedometer2"></i> Tableau de bord
+        </a>
+    {% elif user.est_employe %}
+        <a href="{% url 'dashboard_employe' %}" class="nav-link">
+            <i class="bi bi-speedometer2"></i> Tableau de bord
+        </a>
+    {% else %}
+        <a href="{% url 'dashboard_client' %}" class="nav-link">
+            <i class="bi bi-speedometer2"></i> Tableau de bord
+        </a>
+    {% endif %}
+
+</nav>

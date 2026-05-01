@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block titre %}Mouvement #{{ mouvement.pk }}{% endblock %}
+
+{% block contenu %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'liste_mouvements' %}">Mouvements</a></li>
+        <li class="breadcrumb-item active">Mouvement #{{ mouvement.pk }}</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-arrow-left-right"></i> Mouvement #{{ mouvement.pk }}</span>
+                {% if user.est_admin %}
+                <div class="d-flex gap-1">
+                    <a href="{% url 'modifier_mouvement' mouvement.pk %}" class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-pencil"></i>
+                    </a>
+                    <a href="{% url 'supprimer_mouvement' mouvement.pk %}" class="btn btn-sm btn-outline-danger">
+                        <i class="bi bi-trash"></i>
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-5 text-muted">Type</dt>
+                    <dd class="col-7">
+                        {% if mouvement.type_mouvement == 'entree' %}
+                            <span class="badge bg-success fs-6">Entrée en stock</span>
+                        {% elif mouvement.type_mouvement == 'sortie' %}
+                            <span class="badge bg-danger fs-6">Sortie de stock</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark fs-6">Ajustement</span>
+                        {% endif %}
+                    </dd>
+
+                    <dt class="col-5 text-muted">Produit</dt>
+                    <dd class="col-7">
+                        <a href="{% url 'detail_produit' mouvement.produit.pk %}">{{ mouvement.produit.nom }}</a>
+                    </dd>
+
+                    <dt class="col-5 text-muted">Quantité</dt>
+                    <dd class="col-7 fs-5 fw-bold">{{ mouvement.quantite }} unités</dd>
+
+                    <dt class="col-5 text-muted">Motif</dt>
+                    <dd class="col-7">{{ mouvement.motif|default:"—" }}</dd>
+
+                    <dt class="col-5 text-muted">Effectué par</dt>
+                    <dd class="col-7">{{ mouvement.effectue_par.get_full_name|default:mouvement.effectue_par.username|default:"—" }}</dd>
+
+                    <dt class="col-5 text-muted">Date</dt>
+                    <dd class="col-7">{{ mouvement.date_mouvement|date:"d/m/Y à H:i" }}</dd>
+                </dl>
+            </div>
+        </div>
+        <a href="{% url 'liste_mouvements' %}" class="btn btn-outline-secondary mt-2">
+            <i class="bi bi-arrow-left"></i> Retour
+        </a>
+    </div>
+</div>
+{% endblock %}

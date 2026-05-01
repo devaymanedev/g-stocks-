@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block titre %}Alertes stock{% endblock %}
+
+{% block contenu %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h4 class="mb-0">
+            <i class="bi bi-exclamation-triangle-fill text-danger"></i> Alertes stock
+        </h4>
+        <small class="text-muted">
+            {% if nb_alertes > 0 %}
+                <span class="text-danger fw-bold">{{ nb_alertes }}</span> produit{{ nb_alertes|pluralize }} sous le seuil de réapprovisionnement
+            {% else %}
+                Tous les stocks sont à niveau — aucune alerte.
+            {% endif %}
+        </small>
+    </div>
+    {% if user.est_admin %}
+    <div class="d-flex gap-2">
+        <a href="{% url 'export_produits_pdf' %}" class="btn btn-sm btn-outline-danger">
+            <i class="bi bi-file-pdf"></i> Export PDF
+        </a>
+        <a href="{% url 'export_produits_excel' %}" class="btn btn-sm btn-outline-success">
+            <i class="bi bi-file-earmark-excel"></i> Export Excel
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+{% if nb_alertes == 0 %}
+{# ---- Aucune alerte : message de succès ---- #}
+<div class="card border-success">
+    <div class="card-body text-center py-5">
+        <i class="bi bi-check-circle-fill text-success" style="font-size:3rem"></i>
+        <h4 class="mt-3 text-success">Tous les stocks sont à niveau !</h4>
+        <p class="text-muted">Aucun produit n'est en dessous de son seuil d'alerte.</p>
+        <a href="{% url 'liste_produits' %}" class="btn btn-outline-secondary">
+            <i class="bi bi-box-seam"></i> Voir tous les produits
+        </a>
+    </div>
+</div>
+
+{% else %}
+{# ---- Tableau des produits en alerte ---- #}
+<div class="card border-danger">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Produit</th>
+                    <th>Catégorie</th>
+                    <th>Fournisseur</th>
+                    <th>Stock actuel</th>
+                    <th>Seuil d'alerte</th>
+                    <th>Manquant</th>
+                    {% if user.est_admin or user.est_employe %}
+                    <th class="text-end">Réapprovisionner</th>
+                    {% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in produits_alerte %}
+                <tr>
+                    <td>
+                        <strong>{{ p.nom }}</strong>
+                        {% if p.reference %}<br><small class="text-muted">{{ p.reference }}</small>{% endif %}
+                    </td>
+                    <td>
+                        <span class="badge bg-light text-dark border">{{ p.categorie.nom }}</span>
+                    </td>
+                    <td class="text-muted small">
+                        {% if p.fournisseur %}
+                            <a href="{% url 'detail_fournisseur' p.fournisseur.pk %}">{{ p.fournisseur.nom }}</a>
+                        {% else %}
+                            <span class="text-danger">— Aucun fournisseur assigné</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {# Stock 0 = badge noir, sinon badge rouge #}
+                        {% if p.quantite == 0 %}
+                            <span class="badge bg-dark">
+                                <i class="bi bi-x-circle"></i> Rupture
+                            </span>
+                        {% else %}
+                            <span class="badge bg-danger">
+                                <i class="bi bi-exclamation-triangle"></i> {{ p.quantite }}
+                            </span>
+                        {% endif %}
+                    </td>
+                    <td class="text-muted">{{ p.seuil_alerte }}</td>
+                    <td>
+                        {# Quantité manquante pour atteindre le double du seuil (stock de sécurité) #}
+                        {% with manquant=p.seuil_alerte|add:p.seuil_alerte %}
+                        <span class="text-warning fw-bold">
+                            + {{ p.seuil_alerte }}
+                        </span>
+                        {% endwith %}
+                    </td>
+                    {% if user.est_admin or user.est_employe %}
+                    <td class="text-end">
+                        {# Bouton qui redirige vers le formulaire de commande pré-rempli #}
+                        {# Les paramètres GET pré-remplissent : produit, fournisseur, quantite #}
+                        <a href="{% url 'ajouter_commande' %}?produit={{ p.pk }}&fournisseur={{ p.fournisseur.pk|default:'' }}&quantite={{ p.seuil_alerte }}"
+                           class="btn btn-sm btn-gs-vert" title="Commander ce produit">
+                            <i class="bi bi-cart-plus"></i> Commander
+                        </a>
+                        <a href="{% url 'detail_produit' p.pk %}" class="btn btn-sm btn-outline-secondary" title="Voir le produit">
+                            <i class="bi bi-eye"></i>
+                        </a>
+                    </td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{# ---- Aide contextuelle ---- #}
+<div class="alert alert-info mt-3">
+    <i class="bi bi-info-circle"></i>
+    <strong>Comment réapprovisionner ?</strong>
+    Cliquez sur <strong>Commander</strong> pour créer une commande pré-remplie avec le produit et
+    la quantité suggérée. Vous pourrez ajuster avant de valider.
+</div>
+
+{% endif %}
+
+{% endblock %}

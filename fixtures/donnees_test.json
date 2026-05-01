@@ -1,0 +1,559 @@
+[
+  {
+    "model": "users.utilisateur",
+    "pk": 1,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$Q5VrUbNZ2y4r5FLcKSbUYQ$/NYoxx1FFgPm79wgnC6UoDg38sUOg0FxS+K10my5twc=",
+      "last_login": null,
+      "is_superuser": true,
+      "username": "admin",
+      "first_name": "Ahmed",
+      "last_name": "Directeur",
+      "email": "admin@gstocks.com",
+      "is_staff": true,
+      "is_active": true,
+      "date_joined": "2026-01-01T08:00:00Z",
+      "groups": [],
+      "user_permissions": [],
+      "role": "admin",
+      "telephone": "+212 6 00 00 00 01",
+      "adresse": "123 Rue du Stock, Casablanca",
+      "date_naissance": null,
+      "photo": ""
+    }
+  },
+  {
+    "model": "users.utilisateur",
+    "pk": 2,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$riQsrF6mN2h1n3kC4VClpx$4vf67KCkOa7ctWvYjJyTXVSuHrLGXAhBBexsUj/gpjc=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "employe1",
+      "first_name": "Fatima",
+      "last_name": "Alami",
+      "email": "fatima@gstocks.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-01-15T08:00:00Z",
+      "groups": [],
+      "user_permissions": [],
+      "role": "employe",
+      "telephone": "+212 6 00 00 00 02",
+      "adresse": "45 Avenue Hassan II, Rabat",
+      "date_naissance": "1995-03-20",
+      "photo": ""
+    }
+  },
+  {
+    "model": "users.utilisateur",
+    "pk": 3,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$riQsrF6mN2h1n3kC4VClpx$4vf67KCkOa7ctWvYjJyTXVSuHrLGXAhBBexsUj/gpjc=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "employe2",
+      "first_name": "Youssef",
+      "last_name": "Benali",
+      "email": "youssef@gstocks.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-02-01T08:00:00Z",
+      "groups": [],
+      "user_permissions": [],
+      "role": "employe",
+      "telephone": "+212 6 00 00 00 03",
+      "adresse": "78 Rue Mohammed V, Marrakech",
+      "date_naissance": "1993-07-14",
+      "photo": ""
+    }
+  },
+  {
+    "model": "users.utilisateur",
+    "pk": 4,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$FdZbXKCn7fBBdK0VGrD3zm$x5Zy0nDwYuFf61zatdNgmnw9IUYCk2CkO09C4x5Pa90=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "client1",
+      "first_name": "Sara",
+      "last_name": "Tazi",
+      "email": "sara@client.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-02-10T08:00:00Z",
+      "groups": [],
+      "user_permissions": [],
+      "role": "client",
+      "telephone": "+212 6 00 00 00 04",
+      "adresse": "12 Boulevard Zerktouni, Casablanca",
+      "date_naissance": "1998-11-05",
+      "photo": ""
+    }
+  },
+  {
+    "model": "users.utilisateur",
+    "pk": 5,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$FdZbXKCn7fBBdK0VGrD3zm$x5Zy0nDwYuFf61zatdNgmnw9IUYCk2CkO09C4x5Pa90=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "client2",
+      "first_name": "Omar",
+      "last_name": "Idrissi",
+      "email": "omar@client.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-03-01T08:00:00Z",
+      "groups": [],
+      "user_permissions": [],
+      "role": "client",
+      "telephone": "+212 6 00 00 00 05",
+      "adresse": "33 Rue de la Liberté, Fès",
+      "date_naissance": "2000-01-30",
+      "photo": ""
+    }
+  },
+  {
+    "model": "stock.categorie",
+    "pk": 1,
+    "fields": {
+      "nom": "Électronique",
+      "description": "Appareils électroniques, informatique, téléphonie et accessoires",
+      "date_creation": "2026-01-01T08:00:00Z"
+    }
+  },
+  {
+    "model": "stock.categorie",
+    "pk": 2,
+    "fields": {
+      "nom": "Alimentation",
+      "description": "Produits alimentaires, boissons, conserves et produits frais",
+      "date_creation": "2026-01-01T08:00:00Z"
+    }
+  },
+  {
+    "model": "stock.categorie",
+    "pk": 3,
+    "fields": {
+      "nom": "Vêtements",
+      "description": "Habillement, chaussures, accessoires de mode",
+      "date_creation": "2026-01-01T08:00:00Z"
+    }
+  },
+  {
+    "model": "suppliers.fournisseur",
+    "pk": 1,
+    "fields": {
+      "nom": "TechMaroc Distribution",
+      "telephone": "+212 5 22 00 11 00",
+      "email": "contact@techmaroc.ma",
+      "adresse": "Zone Industrielle Ain Sebaa, Casablanca",
+      "delai_livraison": 3,
+      "contact_nom": "Karim Slimani",
+      "date_ajout": "2026-01-01T08:00:00Z"
+    }
+  },
+  {
+    "model": "suppliers.fournisseur",
+    "pk": 2,
+    "fields": {
+      "nom": "AlimentPro Maroc",
+      "telephone": "+212 5 37 00 22 00",
+      "email": "ventes@alimentpro.ma",
+      "adresse": "Quartier Industriel, Rabat",
+      "delai_livraison": 1,
+      "contact_nom": "Nadia Berrada",
+      "date_ajout": "2026-01-05T08:00:00Z"
+    }
+  },
+  {
+    "model": "suppliers.fournisseur",
+    "pk": 3,
+    "fields": {
+      "nom": "FashionWave",
+      "telephone": "+212 5 24 00 33 00",
+      "email": "orders@fashionwave.ma",
+      "adresse": "Médina Commerciale, Marrakech",
+      "delai_livraison": 7,
+      "contact_nom": "Leila Mansouri",
+      "date_ajout": "2026-01-10T08:00:00Z"
+    }
+  },
+  {
+    "model": "suppliers.fournisseur",
+    "pk": 4,
+    "fields": {
+      "nom": "ElectroGlobal Import",
+      "telephone": "+212 5 39 00 44 00",
+      "email": "info@electroglobal.ma",
+      "adresse": "Port de Tanger Med, Tanger",
+      "delai_livraison": 14,
+      "contact_nom": "Hassan Tazi",
+      "date_ajout": "2026-01-15T08:00:00Z"
+    }
+  },
+  {
+    "model": "suppliers.fournisseur",
+    "pk": 5,
+    "fields": {
+      "nom": "MultiSupply Agadir",
+      "telephone": "+212 5 28 00 55 00",
+      "email": "commandes@multisupply.ma",
+      "adresse": "Cité Industrielle Ait Melloul, Agadir",
+      "delai_livraison": 5,
+      "contact_nom": "Rachid Ouhman",
+      "date_ajout": "2026-02-01T08:00:00Z"
+    }
+  },
+  {
+    "model": "stock.produit",
+    "pk": 1,
+    "fields": {
+      "nom": "Laptop HP ProBook 450",
+      "description": "Ordinateur portable 15 pouces, Intel Core i5, 8GB RAM, 256GB SSD",
+      "prix": "8500.00",
+      "quantite": 25,
+      "seuil_alerte": 5,
+      "categorie": 1,
+      "fournisseur": 1,
+      "emplacement": "Rayon A - Étagère 1",
+      "reference": "PROD-001",
+      "image": "",
+      "date_ajout": "2026-01-10T08:00:00Z",
+      "date_modification": "2026-01-10T08:00:00Z"
+    }
+  },
+  {
+    "model": "stock.produit",
+    "pk": 2,
+    "fields": {
+      "nom": "Smartphone Samsung Galaxy A54",
+      "description": "Téléphone Android, écran 6.4 pouces, 128GB, double SIM",
+      "prix": "3200.00",
+      "quantite": 42,
+      "seuil_alerte": 10,
+      "categorie": 1,
+      "fournisseur": 1,
+      "emplacement": "Rayon A - Étagère 2",
+      "reference": "PROD-002",
+      "image": "",
+      "date_ajout": "2026-01-10T08:00:00Z",
+      "date_modification": "2026-01-10T08:00:00Z"
+    }
+  },
+  {
+    "model": "stock.produit",
+    "pk": 3,
+    "fields": {
+      "nom": "Tablette iPad 10ème génération",
+      "description": "iPad 10.9 pouces, Wi-Fi, 64GB, avec Apple Pencil compatible",
+      "prix": "5500.00",
+      "quantite": 3,
+      "seuil_alerte": 5,
+      "categorie": 1,
+      "fournisseur": 4,
+      "emplacement": "Rayon A - Étagère 3",
+      "reference": "PROD-003",
+      "image": "",
+      "date_ajout": "2026-01-15T08:00:00Z",
+      "date_modification": "2026-01-15T08:00:00Z"
+    }
+  },
+  {
+    "model": "stock.produit",
+    "pk": 4,
+    "fields": {
+      "nom": "Casque Audio Sony WH-1000XM5",
+      "description": "Casque sans fil avec réduction de bruit active, autonomie 30h",
+      "prix": "2800.00",
+      "quantite": 18,
+      "seuil_alerte": 5,
+      "categorie": 1,
+      "fournisseur": 4,
+      "emplacement": "Rayon A - Étagère 4",
+      "reference": "PROD-004",
+      "image": "",
+      "date_ajout": "2026-01-20T08:00:00Z",
+      "date_modification": "2026-01-20T08:00:00Z"
+    }
+  },
+  {
+    "model": "stock.produit",
+    "pk": 5,
+    "fields": {
+      "nom": "Clé USB Kingston 64GB",
+      "description": "Clé USB 3.2 Gen 1, vitesse lecture 130 Mo/s",
+      "prix": "85.00",
+      "quantite": 150,
+      "seuil_alerte": 20,
+      "categorie": 1,
+      "fournisseur": 1,
+      "emplacement": "Rayon A - Étagère 5",
+      "reference": "PROD-005",
+      "image": "",
+      "date_ajout": "2026-01-25T08:00:00Z",
+      "date_modification": "2026-01-25T08:00:00Z"
+    }
+  },
+  {
+    "model": "stock.produit",
+    "pk": 6,
+    "fields": {
+      "nom": "Huile d'Olive Extra Vierge (5L)",
+      "description": "Huile d'olive marocaine première pression à froid, bidon 5 litres",
+      "prix": "120.00",
+      "quantite": 200,
+      "seuil_alerte": 30,
+      "categorie": 2,
+      "fournisseur": 2,
+      "emplacement": "Rayon B - Étagère 1",
+      "reference": "PROD-006",
+      "image": "",
+      "date_ajout": "2026-02-01T08:00:00Z",
+      "date_modification": "2026-02-01T08:00:00Z"
+    }
+  },
+  {
+    "model": "stock.produit",
+    "pk": 7,
+    "fields": {
+      "nom": "Farine de Blé (25kg)",
+      "description": "Farine T55 pour usage pâtisserie et boulangerie, sac 25kg",
+      "prix": "65.00",
+      "quantite": 80,
+      "seuil_alerte": 15,
+      "categorie": 2,
+      "fournisseur": 2,
+      "emplacement": "Rayon B - Étagère 2",
+      "reference": "PROD-007",
+      "image": "",
+      "date_ajout": "2026-02-01T08:00:00Z",
+      "date_modification": "2026-02-01T08:00:00Z"
+    }
+  },
+  {
+    "model": "stock.produit",
+    "pk": 8,
+    "fields": {
+      "nom": "Eau Minérale Sidi Ali (6x1.5L)",
+      "description": "Pack de 6 bouteilles d'eau minérale naturelle 1.5L",
+      "prix": "25.00",
+      "quantite": 4,
+      "seuil_alerte": 10,
+      "categorie": 2,
+      "fournisseur": 5,
+      "emplacement": "Rayon B - Étagère 3",
+      "reference": "PROD-008",
+      "image": "",
+      "date_ajout": "2026-02-05T08:00:00Z",
+      "date_modification": "2026-02-05T08:00:00Z"
+    }
+  },
+  {
+    "model": "stock.produit",
+    "pk": 9,
+    "fields": {
+      "nom": "Café Arabica Moulu (500g)",
+      "description": "Café 100% Arabica d'Éthiopie, torréfaction artisanale, mouture filtre",
+      "prix": "55.00",
+      "quantite": 60,
+      "seuil_alerte": 15,
+      "categorie": 2,
+      "fournisseur": 2,
+      "emplacement": "Rayon B - Étagère 4",
+      "reference": "PROD-009",
+      "image": "",
+      "date_ajout": "2026-02-10T08:00:00Z",
+      "date_modification": "2026-02-10T08:00:00Z"
+    }
+  },
+  {
+    "model": "stock.produit",
+    "pk": 10,
+    "fields": {
+      "nom": "Sucre Cristallisé (5kg)",
+      "description": "Sucre blanc cristallisé, sac de 5kg, qualité industrielle et ménagère",
+      "prix": "35.00",
+      "quantite": 120,
+      "seuil_alerte": 25,
+      "categorie": 2,
+      "fournisseur": 5,
+      "emplacement": "Rayon B - Étagère 5",
+      "reference": "PROD-010",
+      "image": "",
+      "date_ajout": "2026-02-10T08:00:00Z",
+      "date_modification": "2026-02-10T08:00:00Z"
+    }
+  },
+  {
+    "model": "stock.produit",
+    "pk": 11,
+    "fields": {
+      "nom": "T-Shirt Homme Coton Bio",
+      "description": "T-shirt manches courtes 100% coton biologique, coupe regular",
+      "prix": "150.00",
+      "quantite": 75,
+      "seuil_alerte": 10,
+      "categorie": 3,
+      "fournisseur": 3,
+      "emplacement": "Rayon C - Étagère 1",
+      "reference": "PROD-011",
+      "image": "",
+      "date_ajout": "2026-03-01T08:00:00Z",
+      "date_modification": "2026-03-01T08:00:00Z"
+    }
+  },
+  {
+    "model": "stock.produit",
+    "pk": 12,
+    "fields": {
+      "nom": "Jean Slim Femme",
+      "description": "Jean coupe slim taille haute, denim stretch 98% coton 2% élasthanne",
+      "prix": "280.00",
+      "quantite": 45,
+      "seuil_alerte": 10,
+      "categorie": 3,
+      "fournisseur": 3,
+      "emplacement": "Rayon C - Étagère 2",
+      "reference": "PROD-012",
+      "image": "",
+      "date_ajout": "2026-03-01T08:00:00Z",
+      "date_modification": "2026-03-01T08:00:00Z"
+    }
+  },
+  {
+    "model": "stock.produit",
+    "pk": 13,
+    "fields": {
+      "nom": "Veste en Cuir Homme",
+      "description": "Veste biker cuir véritable, doublure satin, poches multiples",
+      "prix": "950.00",
+      "quantite": 2,
+      "seuil_alerte": 5,
+      "categorie": 3,
+      "fournisseur": 3,
+      "emplacement": "Rayon C - Étagère 3",
+      "reference": "PROD-013",
+      "image": "",
+      "date_ajout": "2026-03-05T08:00:00Z",
+      "date_modification": "2026-03-05T08:00:00Z"
+    }
+  },
+  {
+    "model": "stock.produit",
+    "pk": 14,
+    "fields": {
+      "nom": "Chaussures Running Nike",
+      "description": "Chaussures de course légères, semelle amorti, idéales marathon",
+      "prix": "750.00",
+      "quantite": 30,
+      "seuil_alerte": 8,
+      "categorie": 3,
+      "fournisseur": 5,
+      "emplacement": "Rayon C - Étagère 4",
+      "reference": "PROD-014",
+      "image": "",
+      "date_ajout": "2026-03-10T08:00:00Z",
+      "date_modification": "2026-03-10T08:00:00Z"
+    }
+  },
+  {
+    "model": "stock.produit",
+    "pk": 15,
+    "fields": {
+      "nom": "Sac à Dos Étanche 30L",
+      "description": "Sac à dos imperméable pour randonnée et voyage, 30 litres, bretelles ergonomiques",
+      "prix": "320.00",
+      "quantite": 22,
+      "seuil_alerte": 5,
+      "categorie": 3,
+      "fournisseur": 5,
+      "emplacement": "Rayon C - Étagère 5",
+      "reference": "PROD-015",
+      "image": "",
+      "date_ajout": "2026-03-10T08:00:00Z",
+      "date_modification": "2026-03-10T08:00:00Z"
+    }
+  },
+  {
+    "model": "orders.commande",
+    "pk": 1,
+    "fields": {
+      "produit": 3,
+      "fournisseur": 4,
+      "quantite": 10,
+      "statut": "livree",
+      "date_commande": "2026-03-01T09:00:00Z",
+      "date_livraison_prevue": "2026-03-15",
+      "date_livraison_reelle": "2026-03-14",
+      "prix_unitaire": "5500.00",
+      "notes": "Livraison effectuée avec 1 jour d'avance",
+      "cree_par": 1
+    }
+  },
+  {
+    "model": "orders.commande",
+    "pk": 2,
+    "fields": {
+      "produit": 8,
+      "fournisseur": 5,
+      "quantite": 50,
+      "statut": "expediee",
+      "date_commande": "2026-04-01T09:00:00Z",
+      "date_livraison_prevue": "2026-04-06",
+      "date_livraison_reelle": null,
+      "prix_unitaire": "22.00",
+      "notes": "Colis pris en charge par le transporteur",
+      "cree_par": 2
+    }
+  },
+  {
+    "model": "orders.commande",
+    "pk": 3,
+    "fields": {
+      "produit": 13,
+      "fournisseur": 3,
+      "quantite": 15,
+      "statut": "confirmee",
+      "date_commande": "2026-04-10T09:00:00Z",
+      "date_livraison_prevue": "2026-04-17",
+      "date_livraison_reelle": null,
+      "prix_unitaire": "900.00",
+      "notes": "Commande confirmée par le fournisseur",
+      "cree_par": 2
+    }
+  },
+  {
+    "model": "orders.commande",
+    "pk": 4,
+    "fields": {
+      "produit": 1,
+      "fournisseur": 1,
+      "quantite": 5,
+      "statut": "en_attente",
+      "date_commande": "2026-04-20T09:00:00Z",
+      "date_livraison_prevue": "2026-04-23",
+      "date_livraison_reelle": null,
+      "prix_unitaire": "8200.00",
+      "notes": "En attente de confirmation du fournisseur",
+      "cree_par": 3
+    }
+  },
+  {
+    "model": "orders.commande",
+    "pk": 5,
+    "fields": {
+      "produit": 6,
+      "fournisseur": 2,
+      "quantite": 100,
+      "statut": "annulee",
+      "date_commande": "2026-03-15T09:00:00Z",
+      "date_livraison_prevue": "2026-03-16",
+      "date_livraison_reelle": null,
+      "prix_unitaire": "115.00",
+      "notes": "Annulée - rupture de stock fournisseur",
+      "cree_par": 1
+    }
+  }
+]

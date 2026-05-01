@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block titre %}Commandes{% endblock %}
+
+{% block contenu %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h4 class="mb-0"><i class="bi bi-cart3 text-success"></i>
+            {% if user.est_client %}Mes commandes{% else %}Commandes{% endif %}
+        </h4>
+        <small class="text-muted">{{ total }} commande{{ total|pluralize }}</small>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+        <a href="{% url 'ajouter_commande' %}" class="btn btn-gs-vert">
+            <i class="bi bi-plus-lg"></i>
+            {% if user.est_client %}Passer commande{% else %}Nouvelle commande{% endif %}
+        </a>
+        {% if user.est_admin %}
+        <a href="{% url 'export_commandes_pdf' %}" class="btn btn-outline-danger" title="Exporter en PDF">
+            <i class="bi bi-file-pdf"></i> PDF
+        </a>
+        <a href="{% url 'export_commandes_excel' %}" class="btn btn-outline-success" title="Exporter en Excel">
+            <i class="bi bi-file-earmark-excel"></i> Excel
+        </a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-body py-2">
+        <form method="get" class="row g-2 align-items-center">
+            <div class="col-md-4">
+                <input type="text" name="q" value="{{ recherche }}" class="form-control form-control-sm" placeholder="Produit, fournisseur...">
+            </div>
+            <div class="col-md-3">
+                <select name="statut" class="form-select form-select-sm">
+                    <option value="">Tous les statuts</option>
+                    {% for val, label in statuts %}
+                    <option value="{{ val }}" {% if statut_filtre == val %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-auto">
+                <button class="btn btn-sm btn-outline-secondary" type="submit"><i class="bi bi-filter"></i> Filtrer</button>
+                {% if recherche or statut_filtre %}<a href="{% url 'liste_commandes' %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-x"></i></a>{% endif %}
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Produit</th>
+                    {% if not user.est_client %}<th>Fournisseur</th>{% endif %}
+                    <th>Quantité</th>
+                    <th>Statut</th>
+                    <th>Date</th>
+                    <th>Livraison prévue</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in page_obj %}
+                <tr {% if c.est_en_retard %}class="table-warning"{% endif %}>
+                    <td class="text-muted">#{{ c.pk }}</td>
+                    <td><strong>{{ c.produit.nom }}</strong></td>
+                    {% if not user.est_client %}<td class="text-muted small">{{ c.fournisseur.nom }}</td>{% endif %}
+                    <td>{{ c.quantite }}</td>
+                    <td>
+                        <span class="badge badge-{{ c.statut }}">{{ c.get_statut_display }}</span>
+                        {% if c.est_en_retard %}<span class="badge bg-warning text-dark ms-1"><i class="bi bi-clock"></i> Retard</span>{% endif %}
+                    </td>
+                    <td class="text-muted small">{{ c.date_commande|date:"d/m/Y" }}</td>
+                    <td class="text-muted small">{{ c.date_livraison_prevue|date:"d/m/Y"|default:"—" }}</td>
+                    <td class="text-end">
+                        <a href="{% url 'detail_commande' c.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-eye"></i></a>
+                        {% if user.est_admin or user.est_employe %}
+                        <a href="{% url 'modifier_commande' c.pk %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                        {% endif %}
+                        {% if user.est_admin %}
+                        <a href="{% url 'supprimer_commande' c.pk %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="8" class="text-center text-muted py-4">
+                    <i class="bi bi-inbox fs-2 d-block mb-2"></i>Aucune commande.
+                </td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% include 'includes/pagination.html' %}
+{% endblock %}

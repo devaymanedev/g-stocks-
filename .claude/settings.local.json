@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(venv/Scripts/python.exe manage.py startapp users)",
+      "Bash(venv/Scripts/python.exe manage.py startapp stock)",
+      "Bash(venv/Scripts/python.exe manage.py startapp suppliers)",
+      "Bash(venv/Scripts/python.exe manage.py startapp orders)",
+      "Bash(venv/Scripts/python.exe manage.py startapp reports)",
+      "Bash(venv/Scripts/python.exe *)",
+      "Bash(venv/Scripts/pip.exe install *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:8000/admin/)",
+      "Bash(venv/Scripts/python manage.py check)",
+      "Bash(venv/Scripts/python manage.py show_urls)",
+      "Bash(venv/Scripts/python manage.py shell -c ' *)",
+      "Bash(ls -la requirements.txt)",
+      "Bash(ls CLAUDE.md)",
+      "Bash(python -m pip install reportlab openpyxl --quiet)",
+      "Bash(python manage.py check)",
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\hpaym\\\\Documents\\\\Ecole\\\\django_gestion_stock\" -Recurse -File)",
+      "Bash(Select-Object FullName)",
+      "Bash(Format-Table -AutoSize)",
+      "Bash(.\\\\venv\\\\Scripts\\\\python.exe manage.py check)",
+      "PowerShell(Receive-Job *)",
+      "PowerShell(python --version 2>&1)"
+    ]
+  }
+}
